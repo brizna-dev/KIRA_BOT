@@ -1,0 +1,52 @@
+{
+  "name": "kira-bot",
+  "version": "1.0.0",
+  "description": "Advanced WhatsApp Automation Bot with AI, Autonomous API Integrations, Group Management and Web Dashboard.",
+  "author": "BRIZNA-DEV",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "homepage": "https://github.com/brizna-dev/KIRA_BOT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brizna-dev/KIRA_BOT.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brizna-dev/KIRA_BOT/issues"
+  },
+  "keywords": [
+    "whatsapp-bot",
+    "baileys",
+    "termux",
+    "android",
+    "arm64",
+    "ai",
+    "gemini",
+    "groq",
+    "openrouter",
+    "autonomous-api",
+    "dashboard",
+    "automation",
+    "brizna-dev"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dashboard": "node src/dashboard.js --standalone",
+    "pair": "node src/pairing.js",
+    "discover": "node src/api-discovery.js --cli",
+    "check": "node tests/check-syntax.js",
+    "test": "node tests/run-tests.js",
+    "test:apis": "node tests/test-apis.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.3.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pino": "^10.4.0",
+    "sql.js": "^1.17.0",
+    "ws": "^8.23.4"
+  }
+}

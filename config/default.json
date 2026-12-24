@@ -1,0 +1,72 @@
+{
+  "bot": {
+    "name": "KIRA_BOT",
+    "developer": "BRIZNA-DEV",
+    "version": "1.0.0",
+    "prefix": "!",
+    "language": "es",
+    "ownerNumber": "",
+    "ownerName": "BRIZNA-DEV",
+    "timezone": "America/Mexico_City",
+    "publicMode": true,
+    "autoRead": false,
+    "commandCooldownMs": 1500
+  },
+  "connection": {
+    "sessionDir": "./sessions/default",
+    "usePairingCode": true,
+    "maxReconnectAttempts": 12,
+    "reconnectBaseDelayMs": 3000,
+    "browserName": ["KIRA_BOT", "Termux", "1.0.0"]
+  },
+  "moderation": {
+    "defaultAntilink": false,
+    "defaultAntispam": false,
+    "defaultAntiflood": false,
+    "defaultFilter": false,
+    "defaultAntiInvite": false,
+    "maxWarnings": 3,
+    "floodMaxMessages": 6,
+    "floodWindowMs": 8000,
+    "spamRepeatThreshold": 3,
+    "bannedWords": ["scamlink", "phishing"],
+    "welcomeMessage": "¡Bienvenido/a @user a *{group}*! Lee las reglas y disfruta la comunidad.",
+    "goodbyeMessage": "Hasta pronto @user. Gracias por formar parte de *{group}*."
+  },
+  "ai": {
+    "defaultProvider": "gemini",
+    "fallbackOrder": ["gemini", "groq", "openrouter", "openai"],
+    "maxHistoryPerChat": 12,
+    "maxRequestsPerMinute": 20,
+    "systemPrompt": "You are KIRA_BOT, an intelligent, concise, and helpful WhatsApp assistant developed by BRIZNA-DEV. Respond in the same language as the user.",
+    "providers": {
+      "gemini": {
+        "model": "gemini-2.5-flash",
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta"
+      },
+      "groq": {
+        "model": "llama-3.3-70b-versatile",
+        "baseUrl": "https://api.groq.com/openai/v1"
+      },
+      "openrouter": {
+        "model": "meta-llama/llama-3.3-70b-instruct:free",
+        "baseUrl": "https://openrouter.ai/api/v1"
+      },
+      "openai": {
+        "model": "gpt-4o-mini",
+        "baseUrl": "https://api.openai.com/v1"
+      }
+    }
+  },
+  "dashboard": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 3000,
+    "rateLimitPerMinute": 120
+  },
+  "storage": {
+    "dbPath": "./data/kira_bot.sqlite",
+    "logDir": "./logs",
+    "apiCatalogPath": "./integrations/catalog.json"
+  }
+}

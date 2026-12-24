@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+package-lock.json.bak
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+data/.dashboard_auth
+data/.secrets.enc
+data/.secret_key
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.db
+data/*.json
+!data/.gitkeep
+
+# WhatsApp Sessions (SENSITIVE - NEVER COMMIT)
+sessions/*
+!sessions/.gitkeep
+
+# Logs & Temp
+logs/*
+!logs/.gitkeep
+tmp/
+*.log
+
+# Build & Release Artifacts
+*.zip
+*.tar.gz
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

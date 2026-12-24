@@ -1,0 +1,53 @@
+name: Release Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies and verify
+        run: |
+          npm install --no-audit --no-fund
+          npm run check
+          npm test
+
+      - name: Build KIRA_BOT.zip
+        run: |
+          mkdir -p dist/KIRA_BOT
+          rsync -a \
+            --exclude='.git' \
+            --exclude='node_modules' \
+            --exclude='dist' \
+            --exclude='.env' \
+            --exclude='sessions/*' \
+            --exclude='logs/*' \
+            --exclude='data/*.sqlite' \
+            --exclude='data/.dashboard_auth' \
+            --exclude='data/.secrets.enc' \
+            --exclude='data/.secret_key' \
+            --exclude='*.zip' \
+            ./ dist/KIRA_BOT/
+          cd dist && zip -r ../KIRA_BOT.zip KIRA_BOT/
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: KIRA_BOT.zip
+          generate_release_notes: true

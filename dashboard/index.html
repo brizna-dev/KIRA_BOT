@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KIRA_BOT Control Center — Autonomous WhatsApp Bot Management Dashboard by BRIZNA-DEV" />
+  <title>KIRA_BOT Control Center · BRIZNA-DEV</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Login Overlay -->
+  <div id="login-view" class="login-overlay">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/assets/logo.jpg" alt="KIRA_BOT Logo" class="login-logo" />
+        <div>
+          <h1>KIRA_BOT</h1>
+          <p class="muted">Control Center · BRIZNA-DEV</p>
+        </div>
+      </div>
+      <form id="login-form" autocomplete="off">
+        <label class="field">
+          <span>Username</span>
+          <input id="login-user" type="text" value="admin" required placeholder="admin" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="login-pass" type="password" required placeholder="••••••••••" />
+        </label>
+        <p id="login-error" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+      <p class="login-hint">
+        Credentials are set in <code>.env</code> or generated in <code>data/.dashboard_auth</code>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.jpg" alt="KIRA_BOT" class="brand-avatar" />
+        <div class="brand-text">
+          <span class="brand-name">KIRA_BOT</span>
+          <span class="brand-sub">BRIZNA-DEV · v1.0.0</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Dashboard sections">
+        <button class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="apis" id="nav-apis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>API Manager</span>
+        </button>
+        <button class="nav-item" data-view="ai" id="nav-ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10a6 6 0 0 0 12 0"/><path d="M12 16v6M8 22h8"/></svg>
+          <span>AI Settings</span>
+        </button>
+        <button class="nav-item" data-view="settings" id="nav-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Bot Settings</span>
+        </button>
+        <button class="nav-item" data-view="plugins" id="nav-plugins">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 3h4v4l3 3-3 3v4h-4l-3 3-3-3H5v-4l-3-3 3-3V5h4z"/></svg>
+          <span>Plugins</span>
+        </button>
+        <button class="nav-item" data-view="logs" id="nav-logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>Logs</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ws-indicator">
+          <span id="ws-dot" class="status-dot"></span>
+          <span id="ws-label">Live stream</span>
+        </div>
+        <button id="btn-logout" class="btn btn-ghost btn-sm">Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h2 id="view-title">Dashboard</h2>
+            <p id="view-subtitle" class="muted small">Real-time system overview &amp; telemetry</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="wa-badge" class="badge badge-neutral">WhatsApp: Standalone</span>
+          <button id="btn-refresh" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view active">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">WhatsApp Status</span>
+              <strong id="kpi-wa-state" class="kpi-value">Standalone</strong>
+              <span id="kpi-wa-meta" class="kpi-sub">Pairing Code ready</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Uptime</span>
+              <strong id="kpi-uptime" class="kpi-value">0s</strong>
+              <span id="kpi-runtime" class="kpi-sub">Node.js</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Messages Processed</span>
+              <strong id="kpi-messages" class="kpi-value">0</strong>
+              <span id="kpi-commands" class="kpi-sub">0 commands</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Connected Groups</span>
+              <strong id="kpi-groups" class="kpi-value">0</strong>
+              <span id="kpi-users" class="kpi-sub">0 users tracked</span>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Activity Telemetry</h3>
+                <span class="muted small">Messages · Commands · API calls</span>
+              </div>
+              <div id="activity-chart" class="chart-container"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Autonomous API Health</h3>
+                <span id="api-summary-label" class="muted small">0 / 0 online</span>
+              </div>
+              <div id="api-donut-chart" class="donut-wrapper"></div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>WhatsApp Pairing Code</h3>
+                <span class="muted small">No QR required</span>
+              </div>
+              <form id="pair-form" class="inline-form">
+                <input id="pair-phone" type="tel" placeholder="Country code + number (e.g. 5215512345678)" />
+                <button type="submit" class="btn btn-primary btn-sm">Generate Code</button>
+              </form>
+              <p id="pair-result" class="muted small mt-sm">Session restores automatically after restart.</p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Recent System Events</h3>
+                <span class="muted small">SQLite audit trail</span>
+              </div>
+              <ul id="recent-events" class="event-list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- API MANAGER VIEW -->
+        <section id="view-apis" class="view">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input id="api-search" type="search" placeholder="Search APIs or providers..." />
+              <select id="api-cat-filter">
+                <option value="">All Categories</option>
+                <option value="information">Information</option>
+                <option value="ai">AI Providers</option>
+                <option value="news">News</option>
+                <option value="search">Search &amp; Docs</option>
+                <option value="translation">Translation</option>
+                <option value="media">Media</option>
+              </select>
+            </div>
+            <button id="btn-run-discovery" class="btn btn-primary btn-sm">Run Discovery Scan</button>
+          </div>
+          <div id="discovery-banner" class="info-banner hidden"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Category</th>
+                  <th>Auth</th>
+                  <th>Status</th>
+                  <th>Latency</th>
+                  <th>Enabled</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="api-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- AI SETTINGS VIEW -->
+        <section id="view-ai" class="view">
+          <div class="panel mb-md">
+            <div class="panel-header">
+              <h3>Central AI Orchestrator</h3>
+              <span class="muted small">Multi-provider automatic fallback</span>
+            </div>
+            <form id="ai-global-form" class="stack-form">
+              <div class="grid-2">
+                <label class="field">
+                  <span>Active Provider</span>
+                  <select id="ai-active-provider"></select>
+                </label>
+                <label class="field">
+                  <span>Fallback Order</span>
+                  <input id="ai-fallback-order" type="text" readonly />
+                </label>
+              </div>
+              <label class="field">
+                <span>System Prompt</span>
+                <textarea id="ai-system-prompt" rows="3"></textarea>
+              </label>
+              <div>
+                <button type="submit" class="btn btn-primary btn-sm">Save AI Configuration</button>
+              </div>
+            </form>
+          </div>
+          <div id="ai-providers-grid" class="card-grid ai-grid"></div>
+        </section>
+
+        <!-- BOT SETTINGS VIEW -->
+        <section id="view-settings" class="view">
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-header"><h3>General Settings</h3></div>
+              <form id="bot-settings-form" class="stack-form">
+                <div class="grid-2">
+                  <label class="field"><span>Command Prefix</span><input id="cfg-prefix" maxlength="3" /></label>
+                  <label class="field">
+                    <span>Language</span>
+                    <select id="cfg-lang">
+                      <option value="es">Español</option>
+                      <option value="en">English</option>
+                      <option value="pt">Português</option>
+                      <option value="fr">Français</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="grid-2">
+                  <label class="field"><span>Owner Name</span><input id="cfg-owner-name" /></label>
+                  <label class="field"><span>Owner Number</span><input id="cfg-owner-num" placeholder="5215512345678" /></label>
+                </div>
+                <label class="switch-row">
+                  <span>Public mode (allow all users to run general commands)</span>
+                  <input id="cfg-public" type="checkbox" />
+                </label>
+                <div><button type="submit" class="btn btn-primary btn-sm">Save Settings</button></div>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Group Protection Rules</h3>
+                <span class="muted small">Per-group toggles</span>
+              </div>
+              <div id="groups-list" class="stack-list"></div>
+            </article>
+          </div>
+
+          <article class="panel mt-md">
+            <div class="panel-header">
+              <h3>Registered Commands</h3>
+              <input id="cmd-search" type="search" placeholder="Filter commands..." class="compact-input" />
+            </div>
+            <div id="commands-grid" class="cmd-chips"></div>
+          </article>
+        </section>
+
+        <!-- PLUGINS VIEW -->
+        <section id="view-plugins" class="view">
+          <div id="plugins-grid" class="card-grid"></div>
+        </section>
+
+        <!-- LOGS VIEW -->
+        <section id="view-logs" class="view">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <select id="log-level-filter">
+                <option value="">All Levels</option>
+                <option value="info">Info</option>
+                <option value="warn">Warn</option>
+                <option value="error">Error</option>
+              </select>
+              <input id="log-cat-filter" type="search" placeholder="Filter category..." />
+            </div>
+            <button id="btn-reload-logs" class="btn btn-secondary btn-sm">Reload</button>
+          </div>
+          <div id="logs-terminal" class="terminal"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Key Modal -->
+  <div id="key-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="key-modal-title">Configure API Key</h3>
+      <p id="key-modal-desc" class="muted small"></p>
+      <label class="field mt-sm">
+        <span>API Key (stored encrypted with AES-256-GCM)</span>
+        <input id="key-modal-input" type="password" placeholder="Paste your API key here..." />
+      </label>
+      <div class="modal-actions">
+        <a id="key-modal-signup" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Get Official Key</a>
+        <div class="spacer"></div>
+        <button id="key-modal-cancel" class="btn btn-secondary btn-sm">Cancel</button>
+        <button id="key-modal-save" class="btn btn-primary btn-sm">Save Securely</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
